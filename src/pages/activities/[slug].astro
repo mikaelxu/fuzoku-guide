@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { fuzokuActivities } from '../../data/fuzoku';
+
+export async function getStaticPaths() {
+  return fuzokuActivities.map((activity) => ({
+    params: { slug: activity.slug },
+    props: { activity }
+  }));
+}
+
+const { activity } = Astro.props;
+---
+
+<BaseLayout title={`${activity.title} - Adult Guide Japan`} description={activity.description}>
+  <article class="activity-detail">
+    <div class="container">
+      <header class="activity-header">
+        <h1>{activity.title}</h1>
+        <p class="activity-description">{activity.description}</p>
+      </header>
+
+      <section class="activity-gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+          {activity.images.map((image, index) => (
+            <div class="gallery-item">
+              <img 
+                src={image} 
+                alt={`${activity.title} - Image ${index + 1}`}
+                loading={index < 2 ? "eager" : "lazy"}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="activity-info">
+        <div class="info-card">
+          <h3>About This Experience</h3>
+          <p>{activity.description}</p>
+          <div class="action-buttons">
+            <a href="/activities" class="btn btn-secondary">← Back to Activities</a>
+            <a href="/" class="btn btn-primary">← Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <style>
+    .activity-detail {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .activity-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .activity-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .activity-description {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .activity-gallery {
+      margin-bottom: 3rem;
+    }
+
+    .activity-gallery h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .activity-info {
+      background-color: #f8f9fa;
+      padding: 3rem 0;
+      border-radius: 12px;
+    }
+
+    .info-card {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .info-card h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+    }
+
+    .info-card p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #764ba2;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #667eea;
+      border-color: #667eea;
+    }
+
+    .btn-secondary:hover {
+      background-color: #667eea;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .activity-header h1 {
+        font-size: 2rem;
+      }
+
+      .activity-description {
+        font-size: 1rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .gallery-item img {
+        height: 200px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+    }
+  </style>
+</BaseLayout> 

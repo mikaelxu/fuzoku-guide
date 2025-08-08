@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout title={`${post.data.title} - Adult Guide Japan Blog`} description={post.data.description}>
+  <article class="blog-post">
+    <div class="container">
+      <header class="post-header">
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {post.data.pubDate.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })}
+          </time>
+        </div>
+        <h1>{post.data.title}</h1>
+        <p class="post-description">{post.data.description}</p>
+      </header>
+
+      <div class="post-content">
+        <Content />
+      </div>
+
+      <footer class="post-footer">
+        <a href="/blog" class="back-link">← Back to Blog</a>
+      </footer>
+    </div>
+  </article>
+
+  <style>
+    .blog-post {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .post-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .post-meta {
+      margin-bottom: 1rem;
+    }
+
+    .post-meta time {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .post-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .post-description {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .post-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .post-content :global(h1) {
+      font-size: 2rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      margin-top: 2rem;
+    }
+
+    .post-content :global(h2) {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .post-content :global(h3) {
+      font-size: 1.25rem;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .post-content :global(p) {
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .post-content :global(ul), .post-content :global(ol) {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+    }
+
+    .post-content :global(li) {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .post-content :global(strong) {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .post-content :global(em) {
+      font-style: italic;
+    }
+
+    .post-content :global(blockquote) {
+      border-left: 4px solid #667eea;
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: #666;
+    }
+
+    .post-footer {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      background-color: #667eea;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .post-header h1 {
+        font-size: 2rem;
+      }
+
+      .post-description {
+        font-size: 1rem;
+      }
+
+      .post-content {
+        padding: 1.5rem;
+      }
+
+      .post-content :global(h1) {
+        font-size: 1.75rem;
+      }
+
+      .post-content :global(h2) {
+        font-size: 1.25rem;
+      }
+
+      .post-content :global(h3) {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</BaseLayout> 

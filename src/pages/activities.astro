@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fuzokuActivities } from '../data/fuzoku';
+---
+
+<BaseLayout title="Activities - Adult Guide Japan" description="Explore all available adult entertainment activities and experiences in Japan">
+  <section class="activities-page">
+    <div class="container">
+      <header class="page-header">
+        <h1>Fuzoku Activities</h1>
+        <p>Discover all available entertainment and relaxation experiences</p>
+      </header>
+
+      <div class="activities-list">
+        {fuzokuActivities.map((activity) => (
+          <article class="activity-item">
+            <h3>
+              <a href={`/activities/${activity.slug}`}>{activity.title}</a>
+            </h3>
+            <p>{activity.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .activities-page {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .activities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .activity-item {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e1e5e9;
+      transition: background-color 0.3s ease;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-item:hover {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .activity-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+    }
+
+    .activity-item h3 a {
+      color: #667eea;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .activity-item h3 a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    .activity-item p {
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .page-header p {
+        font-size: 1rem;
+      }
+
+      .activity-item {
+        padding: 1rem;
+      }
+
+      .activity-item h3 {
+        font-size: 1.25rem;
+      }
+
+      .activity-item p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</BaseLayout> 

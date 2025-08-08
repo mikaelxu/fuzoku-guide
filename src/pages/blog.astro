@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Get all blog posts and sort by publication date (newest first)
+const posts = await getCollection('blog');
+const sortedPosts = posts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+---
+
+<BaseLayout title="Blog - Adult Guide Japan" description="Read our latest articles about Japanese adult entertainment culture and experiences">
+  <section class="blog-page">
+    <div class="container">
+      <header class="page-header">
+        <h1>Blog</h1>
+        <p>Latest articles and insights about Japanese entertainment culture</p>
+      </header>
+
+      <div class="blog-posts">
+        {sortedPosts.map((post) => (
+          <article class="blog-post">
+            <div class="post-meta">
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
+              </time>
+            </div>
+            <h2>
+              <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+            </h2>
+            <p class="post-description">{post.data.description}</p>
+            <a href={`/blog/${post.slug}`} class="read-more">
+              Read More →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .blog-page {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .blog-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .blog-post {
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-post:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .post-meta {
+      margin-bottom: 1rem;
+    }
+
+    .post-meta time {
+      color: #666;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .blog-post h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      color: #2c3e50;
+    }
+
+    .blog-post h2 a {
+      color: #667eea;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .blog-post h2 a:hover {
+      color: #764ba2;
+    }
+
+    .post-description {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .read-more {
+      display: inline-block;
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: #764ba2;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .page-header p {
+        font-size: 1rem;
+      }
+
+      .blog-post {
+        padding: 1.5rem;
+      }
+
+      .blog-post h2 {
+        font-size: 1.5rem;
+      }
+
+      .post-description {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</BaseLayout> 
